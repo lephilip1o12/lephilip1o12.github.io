@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCA · Class of 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f0f0f;
+  --bg2:#161616;
+  --bg3:#1e1e1e;
+  --bg4:#252525;
+  --red:#C41230;
+  --red-dim:rgba(196,18,48,0.18);
+  --red-glow:rgba(196,18,48,0.08);
+  --gold:#b8965a;
+  --gold-dim:rgba(184,150,90,0.15);
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+  --text:#e8e4df;
+  --text2:#9a9490;
+  --text3:#5c5956;
+  --radius:12px;
+  --radius-sm:7px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Jost',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-size:15px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(15,15,15,0.88);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:0 1.5rem;
+}
+.nav-inner{
+  max-width:960px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:56px;gap:1rem;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.nav-logo-img{width:30px;height:30px;object-fit:contain}
+.nav-logo-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;font-weight:400;color:var(--text);line-height:1.2;
+}
+.nav-logo-text span{display:block;font-size:10px;font-weight:300;color:var(--text3);font-family:'Jost',sans-serif;letter-spacing:0.07em}
+.nav-links{display:flex;gap:2px}
+.nav-links a{
+  font-size:12px;font-weight:400;letter-spacing:0.05em;color:var(--text2);
+  text-decoration:none;padding:6px 13px;border-radius:20px;transition:all 0.18s;
+}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,0.05)}
+.nav-links a.active{color:var(--red);background:var(--red-dim)}
+.nav-burger{display:none;background:none;border:none;cursor:pointer;padding:6px}
+.nav-burger span{display:block;width:20px;height:1px;background:var(--text2);margin:5px 0;border-radius:1px;transition:0.2s}
+.mobile-menu{display:none}
+
+/* PAGE SYSTEM */
+.page{display:none}
+.page.active{display:block}
+
+/* HERO */
+.hero-wrap{position:relative;overflow:hidden;min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-bg{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:none;
+}
+.hero-bg-logo{
+  width:min(70vw,580px);height:min(70vw,580px);
+  opacity:0.045;
+}
+.hero-bg-logo-inner{
+  animation:logoSpin 80s linear infinite;
+  transform-origin:center;
+}
+@keyframes logoSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.hero-content{
+  position:relative;z-index:2;
+  max-width:960px;margin:0 auto;
+  padding:0 1.5rem 5rem;
+}
+.hero-eyebrow{
+  font-size:10px;font-weight:500;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--red);
+  margin-bottom:1.25rem;
+  display:flex;align-items:center;gap:10px;
+}
+.hero-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--red);flex-shrink:0}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,10vw,96px);
+  font-weight:300;line-height:0.95;
+  color:var(--text);letter-spacing:-0.01em;
+  margin-bottom:1.5rem;
+}
+.hero-title em{font-style:italic;color:rgba(232,228,223,0.38)}
+.hero-sub{
+  font-size:14px;font-weight:300;color:var(--text2);
+  max-width:380px;line-height:1.75;margin-bottom:2.5rem;
+}
+.hero-meta{display:flex;gap:2rem;flex-wrap:wrap}
+.hero-meta-item{font-size:11px;color:var(--text3)}
+.hero-meta-item strong{display:block;font-size:13px;font-weight:400;color:var(--text);margin-bottom:1px}
+.hero-scroll-hint{
+  position:absolute;bottom:1.75rem;left:50%;transform:translateX(-50%);
+  font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text3);
+  display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;
+}
+.hero-scroll-hint::after{
+  content:'';display:block;width:1px;height:36px;background:var(--text3);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse{0%,100%{opacity:0.2;transform:scaleY(0.5)}50%{opacity:0.6;transform:scaleY(1)}}
+
+/* MOTTO BAND */
+.motto-band{
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:2.5rem 1.5rem;text-align:center;margin-bottom:4rem;
+  position:relative;overflow:hidden;
+}
+.motto-band::before{
+  content:'';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:600px;height:200px;
+  background:radial-gradient(ellipse,rgba(196,18,48,0.05) 0%,transparent 70%);
+  pointer-events:none;
+}
+.motto-band p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(18px,3.5vw,28px);font-weight:300;font-style:italic;
+  color:rgba(232,228,223,0.55);letter-spacing:0.02em;
+  max-width:700px;margin:0 auto;position:relative;
+}
+.motto-band strong{color:rgba(232,228,223,0.85);font-weight:400}
+
+/* SECTION */
+.section{max-width:960px;margin:0 auto;padding:0 1.5rem 4.5rem}
+.section-header{margin-bottom:2rem}
+.section-eyebrow{
+  font-size:9px;font-weight:500;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--red);margin-bottom:0.5rem;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(26px,5vw,38px);font-weight:300;color:var(--text);
+}
+
+/* STATS */
+.stats-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+  max-width:960px;margin:0 auto 4rem;padding:0 1.5rem;
+}
+.stat-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.5rem 1rem;text-align:center;
+}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:40px;font-weight:300;color:var(--text);display:block;line-height:1;
+}
+.stat-label{font-size:10px;color:var(--text3);margin-top:6px;font-weight:400;letter-spacing:0.05em}
+
+/* FORM GROUP CHIPS */
+.fg-chips-row{
+  display:flex;flex-wrap:wrap;gap:8px;
+  max-width:960px;margin:0 auto 4rem;padding:0 1.5rem;
+}
+.fg-chip{
+  display:flex;align-items:center;gap:8px;
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:24px;padding:5px 14px 5px 5px;
+  font-size:12px;font-weight:400;color:var(--text2);
+  letter-spacing:0.03em;
+}
+.fg-dot{
+  width:24px;height:24px;border-radius:50%;
+  background:var(--red-dim);border:1px solid rgba(196,18,48,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:8px;font-weight:500;color:var(--red);letter-spacing:0.02em;
+}
+
+/* STUDENTS PAGE */
+.form-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:2rem}
+.form-tab{
+  padding:6px 15px;border-radius:20px;font-size:12px;font-weight:400;
+  border:1px solid var(--border);background:var(--bg2);cursor:pointer;
+  color:var(--text2);transition:all 0.18s;letter-spacing:0.04em;
+  font-family:'Jost',sans-serif;
+}
+.form-tab.active{background:var(--red);color:white;border-color:var(--red)}
+.form-tab:hover:not(.active){background:var(--bg3);color:var(--text);border-color:var(--border2)}
+.form-group-panel{display:none}
+.form-group-panel.active{display:block}
+
+/* STUDENT LAYOUT - single card + info panel */
+.student-layout{
+  display:grid;grid-template-columns:200px 1fr;gap:2rem;
+  align-items:start;
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:2rem;
+}
+.student-card-single{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--radius-sm);overflow:hidden;
+}
+.student-photo-area{
+  width:100%;aspect-ratio:3/4;
+  background:var(--bg4);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;cursor:pointer;overflow:hidden;
+}
+.student-photo-area img{
+  width:100%;height:100%;object-fit:cover;
+  position:absolute;inset:0;
+}
+.photo-placeholder{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  pointer-events:none;opacity:0.4;
+}
+.photo-placeholder span{font-size:10px;color:var(--text2);font-weight:400;letter-spacing:0.06em}
+.photo-overlay{
+  position:absolute;inset:0;background:rgba(196,18,48,0.75);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity 0.18s;
+}
+.photo-overlay span{color:white;font-size:11px;font-weight:500;letter-spacing:0.08em}
+.student-photo-area:hover .photo-overlay{opacity:1}
+.photo-upload-input{display:none}
+
+.student-info-panel{display:flex;flex-direction:column;gap:1.25rem;padding:0.25rem 0}
+.field-label{font-size:9px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--text3);margin-bottom:5px}
+.field-input{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:300;color:var(--text);
+  background:transparent;border:none;border-bottom:1px solid var(--border2);
+  width:100%;outline:none;padding:4px 0;
+  transition:border-color 0.18s;
+}
+.field-input:focus{border-color:rgba(196,18,48,0.5)}
+.field-input::placeholder{color:var(--text3)}
+.field-textarea{
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;font-style:italic;font-weight:300;color:var(--text2);
+  background:transparent;border:none;border-bottom:1px solid var(--border2);
+  width:100%;outline:none;padding:4px 0;
+  resize:none;line-height:1.6;
+  transition:border-color 0.18s;
+}
+.field-textarea:focus{border-color:rgba(196,18,48,0.5)}
+.field-textarea::placeholder{color:var(--text3);font-style:italic}
+.field-static{
+  font-size:11px;font-weight:400;color:var(--red);
+  letter-spacing:0.04em;
+}
+.fg-hint{
+  font-size:10px;font-weight:300;color:var(--text3);
+  margin-top:auto;line-height:1.6;
+  border-top:1px solid var(--border);padding-top:1rem;
+}
+.fg-hint strong{color:var(--text2);font-weight:400}
+
+/* GALLERY */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:10px;margin-bottom:2rem;
+}
+.gallery-slot{
+  aspect-ratio:4/3;background:var(--bg2);
+  border-radius:var(--radius-sm);overflow:hidden;
+  border:1px solid var(--border);position:relative;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:border-color 0.18s;
+}
+.gallery-slot:hover{border-color:var(--border2)}
+.gallery-slot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.gallery-slot-label{
+  font-size:10px;color:var(--text3);text-align:center;padding:1rem;line-height:1.6;
+}
+.gallery-slot-label svg{display:block;margin:0 auto 8px;opacity:0.25}
+.gallery-caption-input{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(0,0,0,0.75);border:none;
+  color:rgba(255,255,255,0.75);font-size:11px;
+  font-family:'Jost',sans-serif;padding:7px 10px;
+  outline:none;width:100%;display:none;
+}
+.gallery-slot:hover .gallery-caption-input{display:block}
+.gallery-upload-input{display:none}
+
+.gallery-add-row{display:flex;justify-content:center;margin-bottom:3rem}
+.ghost-btn{
+  display:flex;align-items:center;gap:8px;padding:9px 20px;
+  border:1px solid var(--border2);border-radius:24px;
+  background:transparent;font-size:11px;font-weight:400;
+  color:var(--text2);cursor:pointer;transition:all 0.18s;
+  font-family:'Jost',sans-serif;letter-spacing:0.05em;
+}
+.ghost-btn:hover{background:var(--bg2);color:var(--text);border-color:var(--border2)}
+
+/* VIDEO */
+.video-wrapper{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;
+}
+.video-embed-area{
+  width:100%;aspect-ratio:16/9;
+  background:#080808;display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.video-embed-area iframe{width:100%;height:100%;border:none;position:absolute;inset:0}
+.video-placeholder{text-align:center;opacity:0.35}
+.video-placeholder svg{display:block;margin:0 auto 10px}
+.video-placeholder p{font-size:12px;color:var(--text2)}
+.video-url-row{
+  display:flex;gap:10px;padding:14px 16px;
+  border-top:1px solid var(--border);background:var(--bg2);align-items:center;
+}
+.video-url-input{
+  flex:1;font-size:12px;font-family:'Jost',sans-serif;
+  background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);
+  color:var(--text);padding:8px 12px;outline:none;transition:border-color 0.18s;
+}
+.video-url-input:focus{border-color:rgba(196,18,48,0.4)}
+.video-url-input::placeholder{color:var(--text3)}
+.video-load-btn{
+  padding:8px 18px;border-radius:var(--radius-sm);
+  background:var(--red);color:white;border:none;
+  font-size:12px;font-weight:500;font-family:'Jost',sans-serif;
+  cursor:pointer;transition:opacity 0.18s;white-space:nowrap;letter-spacing:0.04em;
+}
+.video-load-btn:hover{opacity:0.85}
+.video-desc{padding:1.25rem 1.5rem;border-top:1px solid var(--border)}
+.video-title-input{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:300;color:var(--text);
+  background:transparent;border:none;width:100%;outline:none;
+  border-bottom:1px solid transparent;transition:border-color 0.18s;margin-bottom:6px;
+}
+.video-title-input:focus{border-color:var(--border2)}
+.video-title-input::placeholder{color:var(--text3)}
+.video-desc-input{
+  font-size:12px;color:var(--text2);background:transparent;
+  border:none;width:100%;outline:none;resize:none;
+  font-family:'Jost',sans-serif;line-height:1.65;
+  border-bottom:1px solid transparent;transition:border-color 0.18s;
+}
+.video-desc-input:focus{border-color:var(--border2)}
+.video-desc-input::placeholder{color:var(--text3)}
+
+/* MEMORIES */
+.memory-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;
+}
+.memory-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.25rem;
+  border-left:2px solid rgba(196,18,48,0.4);
+}
+.memory-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px;font-style:italic;font-weight:300;color:var(--text);
+  background:transparent;border:none;width:100%;outline:none;
+  resize:none;line-height:1.6;min-height:56px;
+}
+.memory-text::placeholder{color:var(--text3);font-style:italic}
+.memory-author{
+  font-size:10px;font-weight:400;color:var(--text3);
+  margin-top:10px;background:transparent;border:none;
+  width:100%;outline:none;font-family:'Jost',sans-serif;
+  border-top:1px solid var(--border);padding-top:8px;letter-spacing:0.04em;
+}
+.memory-author::placeholder{color:var(--text3)}
+.add-memory-btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--bg2);border:1px dashed rgba(255,255,255,0.1);
+  border-radius:var(--radius);padding:1.5rem;
+  cursor:pointer;font-size:11px;color:var(--text3);font-weight:400;
+  width:100%;transition:all 0.18s;min-height:100px;
+  font-family:'Jost',sans-serif;letter-spacing:0.05em;
+}
+.add-memory-btn:hover{background:var(--bg3);color:var(--text2);border-color:var(--border2)}
+
+/* EDIT HINT */
+.edit-hint{
+  display:flex;align-items:center;gap:6px;
+  font-size:10px;color:var(--text3);margin-bottom:1.5rem;
+  letter-spacing:0.04em;
+}
+.edit-hint svg{flex-shrink:0;opacity:0.4}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);padding:3rem 1.5rem;text-align:center;
+  position:relative;overflow:hidden;
+}
+.footer-bg-logo{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:200px;height:200px;opacity:0.025;pointer-events:none;
+}
+.footer-inner{position:relative;z-index:1;max-width:960px;margin:0 auto}
+.footer-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:300;color:rgba(232,228,223,0.5);margin-bottom:0.35rem;
+}
+.footer-sub{font-size:10px;color:var(--text3);letter-spacing:0.06em}
+.footer-motto{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:13px;color:var(--text3);margin-top:1rem;
+}
+
+/* PAGE HEADER */
+.page-header{
+  max-width:960px;margin:0 auto;
+  padding:3rem 1.5rem 1.5rem;
+}
+.page-header-eyebrow{
+  font-size:9px;font-weight:500;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--red);margin-bottom:0.6rem;
+}
+.page-header-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,6vw,46px);font-weight:300;color:var(--text);
+  margin-bottom:0.5rem;
+}
+.page-header-sub{font-size:13px;font-weight:300;color:var(--text2);margin-bottom:0}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  .nav-links{display:none}
+  .nav-burger{display:block}
+  .mobile-menu{
+    position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:rgba(10,10,10,0.97);z-index:99;
+    display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:1.25rem;
+  }
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{
+    font-size:26px;font-family:'Cormorant Garamond',serif;
+    font-weight:300;color:var(--text);text-decoration:none;padding:0.4rem 1rem;
+  }
+  .mobile-menu a:hover{color:var(--red)}
+  .stats-row{grid-template-columns:repeat(2,1fr);padding:0 1.25rem}
+  .student-layout{grid-template-columns:1fr;padding:1.25rem}
+  .student-card-single{max-width:180px}
+  .hero-content{padding-bottom:4rem}
+  .fg-chips-row{padding:0 1.25rem}
+  .section{padding-left:1.25rem;padding-right:1.25rem}
+  .page-header{padding:2.5rem 1.25rem 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" onclick="showPage('home');return false">
+      <!-- MCA logo inline SVG approximating the quartered gear/flame crest -->
+      <svg class="nav-logo-img" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MCA">
+        <rect width="60" height="60" rx="6" fill="#C41230"/>
+        <!-- top-left: orbit dots -->
+        <rect x="2" y="2" width="27" height="27" rx="0" fill="#C41230"/>
+        <circle cx="15" cy="8" r="1.8" fill="#e8e4df" opacity="0.9"/>
+        <circle cx="22" cy="13" r="1.4" fill="#e8e4df" opacity="0.7"/>
+        <circle cx="27" cy="19" r="1" fill="#e8e4df" opacity="0.5"/>
+        <path d="M8 26 Q10 18 16 12 Q22 6 27 5" stroke="#e8e4df" stroke-width="1.2" fill="none" opacity="0.6"/>
+        <!-- top-right: flame -->
+        <rect x="31" y="2" width="27" height="27" rx="0" fill="#1a1a1a"/>
+        <path d="M44 7 C44 7 38 14 40 19 C41 22 44 21 44 21 C44 21 41 16 46 12 C46 12 44 18 48 20 C50 21 52 19 51 16 C53 18 53 23 49 26 C55 24 57 18 54 14 C57 16 56 22 52 24 C56 22 57 17 54 13 C53 9 48 5 44 7Z" fill="#e8e4df" opacity="0.9"/>
+        <!-- bottom-left: gear -->
+        <rect x="2" y="31" width="27" height="27" rx="0" fill="#1a1a1a"/>
+        <circle cx="15" cy="44" r="7" stroke="#e8e4df" stroke-width="1.2" fill="none" opacity="0.8"/>
+        <circle cx="15" cy="44" r="2.5" fill="#e8e4df" opacity="0.8"/>
+        <path d="M15 36 L16 38 L14 38 Z M15 52 L16 50 L14 50 Z M7 44 L9 45 L9 43 Z M23 44 L21 45 L21 43 Z M9.3 38.3 L11.1 39.7 L9.7 41.1 Z M20.7 49.7 L18.9 48.3 L20.3 46.9 Z M9.3 49.7 L9.7 47.9 L11.1 49.3 Z M20.7 38.3 L20.3 40.1 L18.9 38.7 Z" fill="#e8e4df" opacity="0.8"/>
+        <!-- bottom-right: wheel/spokes -->
+        <rect x="31" y="31" width="27" height="27" rx="0" fill="#C41230"/>
+        <circle cx="44" cy="44" r="8" stroke="#e8e4df" stroke-width="1.2" fill="none" opacity="0.8"/>
+        <circle cx="44" cy="44" r="2.5" stroke="#e8e4df" stroke-width="1" fill="none" opacity="0.8"/>
+        <line x1="44" y1="36" x2="44" y2="42" stroke="#e8e4df" stroke-width="1.1" opacity="0.8"/>
+        <line x1="44" y1="46" x2="44" y2="52" stroke="#e8e4df" stroke-width="1.1" opacity="0.8"/>
+        <line x1="36" y1="44" x2="42" y2="44" stroke="#e8e4df" stroke-width="1.1" opacity="0.8"/>
+        <line x1="46" y1="44" x2="52" y2="44" stroke="#e8e4df" stroke-width="1.1" opacity="0.8"/>
+        <line x1="38.3" y1="38.3" x2="42.4" y2="42.4" stroke="#e8e4df" stroke-width="1.1" opacity="0.8"/>
+        <line x1="45.6" y1="45.6" x2="49.7" y2="49.7" stroke="#e8e4df" stroke-width="1.1" opacity="0.8"/>
+        <line x1="49.7" y1="38.3" x2="45.6" y2="42.4" stroke="#e8e4df" stroke-width="1.1" opacity="0.8"/>
+        <line x1="42.4" y1="45.6" x2="38.3" y2="49.7" stroke="#e8e4df" stroke-width="1.1" opacity="0.8"/>
+      </svg>
+      <div class="nav-logo-text">Mossbourne<span>Class of 2026</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="#" onclick="showPage('home');return false" id="nav-home" class="active">Home</a>
+      <a href="#" onclick="showPage('students');return false" id="nav-students">Our Class</a>
+      <a href="#" onclick="showPage('gallery');return false" id="nav-gallery">Gallery</a>
+      <a href="#" onclick="showPage('memories');return false" id="nav-memories">Memories</a>
+    </div>
+    <button class="nav-burger" onclick="toggleMobileMenu()" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('home');closeMobileMenu();return false">Home</a>
+  <a href="#" onclick="showPage('students');closeMobileMenu();return false">Our Class</a>
+  <a href="#" onclick="showPage('gallery');closeMobileMenu();return false">Gallery</a>
+  <a href="#" onclick="showPage('memories');closeMobileMenu();return false">Memories</a>
+</div>
+
+<!-- ========== HOME PAGE ========== -->
+<div class="page active" id="page-home">
+
+  <div class="hero-wrap">
+    <!-- Large slow-spinning background logo -->
+    <div class="hero-bg">
+      <svg class="hero-bg-logo" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g class="hero-bg-logo-inner">
+          <!-- Outer ring -->
+          <circle cx="100" cy="100" r="90" stroke="#e8e4df" stroke-width="1"/>
+          <!-- Gear teeth -->
+          <rect x="95" y="4" width="10" height="16" rx="2" fill="#e8e4df"/>
+          <rect x="95" y="180" width="10" height="16" rx="2" fill="#e8e4df"/>
+          <rect x="4" y="95" width="16" height="10" rx="2" fill="#e8e4df"/>
+          <rect x="180" y="95" width="16" height="10" rx="2" fill="#e8e4df"/>
+          <rect x="43" y="14" width="10" height="16" rx="2" fill="#e8e4df" transform="rotate(-45 48 22)"/>
+          <rect x="143" y="14" width="10" height="16" rx="2" fill="#e8e4df" transform="rotate(45 152 22)"/>
+          <rect x="43" y="170" width="10" height="16" rx="2" fill="#e8e4df" transform="rotate(45 48 178)"/>
+          <rect x="143" y="170" width="10" height="16" rx="2" fill="#e8e4df" transform="rotate(-45 152 178)"/>
+          <!-- Spokes -->
+          <line x1="100" y1="18" x2="100" y2="90" stroke="#e8e4df" stroke-width="1.2"/>
+          <line x1="100" y1="110" x2="100" y2="182" stroke="#e8e4df" stroke-width="1.2"/>
+          <line x1="18" y1="100" x2="90" y2="100" stroke="#e8e4df" stroke-width="1.2"/>
+          <line x1="110" y1="100" x2="182" y2="100" stroke="#e8e4df" stroke-width="1.2"/>
+          <line x1="31" y1="31" x2="84" y2="84" stroke="#e8e4df" stroke-width="1.2"/>
+          <line x1="116" y1="116" x2="169" y2="169" stroke="#e8e4df" stroke-width="1.2"/>
+          <line x1="169" y1="31" x2="116" y2="84" stroke="#e8e4df" stroke-width="1.2"/>
+          <line x1="84" y1="116" x2="31" y2="169" stroke="#e8e4df" stroke-width="1.2"/>
+          <!-- Inner ring -->
+          <circle cx="100" cy="100" r="12" stroke="#e8e4df" stroke-width="1"/>
+          <circle cx="100" cy="100" r="4" fill="#e8e4df"/>
+          <!-- Flame petals top-right quadrant -->
+          <path d="M100 100 C110 80 125 72 132 60 C128 74 130 85 120 90Z" fill="#e8e4df" opacity="0.6"/>
+          <path d="M100 100 C118 82 135 78 140 65 C132 79 130 90 118 94Z" fill="#e8e4df" opacity="0.4"/>
+          <!-- Orbit dots top-left -->
+          <circle cx="60" cy="50" r="3.5" fill="#e8e4df"/>
+          <circle cx="72" cy="64" r="2.5" fill="#e8e4df"/>
+          <circle cx="82" cy="78" r="1.8" fill="#e8e4df"/>
+          <path d="M56 52 Q65 55 72 64 Q79 73 82 80" stroke="#e8e4df" stroke-width="0.8" fill="none"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">Mossbourne Community Academy · Hackney · E5 8JY</div>
+      <h1 class="hero-title">Year 11<br>Class of <em>2026</em></h1>
+      <p class="hero-sub">Five years. Eight form groups. One unforgettable class. Welcome to the MCA leavers yearbook for 2021 to 2026.</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item"><strong>2021 to 2026</strong>Five years at MCA</div>
+        <div class="hero-meta-item"><strong>Year 11</strong>Leavers</div>
+        <div class="hero-meta-item"><strong>Hackney, London</strong>E5 8JY</div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">Scroll</div>
+  </div>
+
+  <div class="motto-band">
+    <p><strong>Fulfilling</strong> Your True Potential</p>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><span class="stat-num">5</span><div class="stat-label">Years together</div></div>
+    <div class="stat-card"><span class="stat-num">8</span><div class="stat-label">Form groups</div></div>
+    <div class="stat-card"><span class="stat-num">2026</span><div class="stat-label">Leavers year</div></div>
+    <div class="stat-card"><span class="stat-num">MCA</span><div class="stat-label">Community Academy</div></div>
+  </div>
+
+  <div class="fg-chips-row">
+    <div class="fg-chip"><div class="fg-dot">Mi</div>Milton</div>
+    <div class="fg-chip"><div class="fg-dot">Ma</div>Mandela</div>
+    <div class="fg-chip"><div class="fg-dot">Ml</div>Malala</div>
+    <div class="fg-chip"><div class="fg-dot">Mo</div>Moore</div>
+    <div class="fg-chip"><div class="fg-dot">Bl</div>Blackman</div>
+    <div class="fg-chip"><div class="fg-dot">Bu</div>Butler</div>
+    <div class="fg-chip"><div class="fg-dot">Bv</div>Bevan</div>
+    <div class="fg-chip"><div class="fg-dot">Br</div>Bronte</div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-eyebrow">How it works</div>
+      <h2 class="section-title">Your yearbook, your way</h2>
+    </div>
+    <p style="font-size:13px;color:var(--text2);max-width:520px;line-height:1.8;font-weight:300">
+      Head to <strong style="color:var(--text);font-weight:400">Our Class</strong> and select your form group to add your photo and a personal quote. Visit <strong style="color:var(--text);font-weight:400">Gallery</strong> to upload your favourite school memories and embed a year video. Leave a note on the <strong style="color:var(--text);font-weight:400">Memory Wall</strong> for the class to remember.
+    </p>
+  </div>
+
+</div>
+
+<!-- ========== STUDENTS PAGE ========== -->
+<div class="page" id="page-students">
+  <div class="page-header">
+    <div class="page-header-eyebrow">Year 11 · 2021 to 2026</div>
+    <h1 class="page-header-title">Our Class</h1>
+    <p class="page-header-sub">Select your form group, then fill in your card.</p>
+  </div>
+  <div class="section" style="padding-top:1rem">
+    <div class="edit-hint">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
+      Click the photo area to upload your picture. Click any field to edit.
+    </div>
+    <div class="form-tabs" id="formTabs"></div>
+    <div id="formPanels"></div>
+  </div>
+</div>
+
+<!-- ========== GALLERY PAGE ========== -->
+<div class="page" id="page-gallery">
+  <div class="page-header">
+    <div class="page-header-eyebrow">Class of 2026</div>
+    <h1 class="page-header-title">Photo Gallery</h1>
+    <p class="page-header-sub">Upload your favourite moments from five years at MCA.</p>
+  </div>
+  <div class="section" style="padding-top:1rem">
+    <div class="edit-hint">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M4.5 6.375h.008v.008H4.5V6.375z"/></svg>
+      Click any slot to upload a photo. Hover to add a caption.
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+    <div class="gallery-add-row">
+      <button class="ghost-btn" onclick="addGallerySlot()">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+        Add photo slot
+      </button>
+    </div>
+
+    <div class="section-header" style="margin-top:0.5rem">
+      <div class="section-eyebrow">Video</div>
+      <h2 class="section-title">Our Year in Video</h2>
+    </div>
+    <div class="video-wrapper">
+      <div class="video-embed-area" id="videoArea">
+        <div class="video-placeholder" id="videoPlaceholder">
+          <svg width="44" height="44" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.328l5.603 3.113z"/></svg>
+          <p>Paste a YouTube or Vimeo link below</p>
+        </div>
+      </div>
+      <div class="video-url-row">
+        <input class="video-url-input" id="videoUrl" type="url" placeholder="Paste YouTube or Vimeo URL...">
+        <button class="video-load-btn" onclick="loadVideo()">Load</button>
+      </div>
+      <div class="video-desc">
+        <input class="video-title-input" type="text" placeholder="Video title..." id="videoTitleInput">
+        <textarea class="video-desc-input" rows="2" placeholder="Describe your year in a sentence..." id="videoDescInput"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MEMORIES PAGE ========== -->
+<div class="page" id="page-memories">
+  <div class="page-header">
+    <div class="page-header-eyebrow">Class of 2026</div>
+    <h1 class="page-header-title">Memory Wall</h1>
+    <p class="page-header-sub">What will you remember most from five years at Mossbourne?</p>
+  </div>
+  <div class="section" style="padding-top:1rem">
+    <div class="edit-hint">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
+      Click any card to edit. Add as many memories as you like.
+    </div>
+    <div class="memory-grid" id="memoryGrid">
+      <div class="memory-card"><textarea class="memory-text" rows="3" placeholder="Write your favourite memory here..."></textarea><input class="memory-author" type="text" placeholder="Your name, form group"></div>
+      <div class="memory-card"><textarea class="memory-text" rows="3" placeholder="Write your favourite memory here..."></textarea><input class="memory-author" type="text" placeholder="Your name, form group"></div>
+      <div class="memory-card"><textarea class="memory-text" rows="3" placeholder="Write your favourite memory here..."></textarea><input class="memory-author" type="text" placeholder="Your name, form group"></div>
+      <div class="memory-card"><textarea class="memory-text" rows="3" placeholder="Write your favourite memory here..."></textarea><input class="memory-author" type="text" placeholder="Your name, form group"></div>
+    </div>
+    <button class="add-memory-btn" style="margin-top:12px" onclick="addMemory()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+      Add a memory
+    </button>
+  </div>
+</div>
+
+<footer>
+  <svg class="footer-bg-logo" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+    <circle cx="30" cy="30" r="25" stroke="#e8e4df" stroke-width="1"/>
+    <line x1="30" y1="5" x2="30" y2="25" stroke="#e8e4df" stroke-width="1"/>
+    <line x1="30" y1="35" x2="30" y2="55" stroke="#e8e4df" stroke-width="1"/>
+    <line x1="5" y1="30" x2="25" y2="30" stroke="#e8e4df" stroke-width="1"/>
+    <line x1="35" y1="30" x2="55" y2="30" stroke="#e8e4df" stroke-width="1"/>
+    <circle cx="30" cy="30" r="4" fill="#e8e4df"/>
+  </svg>
+  <div class="footer-inner">
+    <div class="footer-title">Mossbourne Community Academy</div>
+    <div class="footer-sub">Year 11 Leavers · Class of 2026 · 100 Downs Park Road, Lower Clapton, E5 8JY</div>
+    <div class="footer-motto">"Fulfilling Your True Potential"</div>
+  </div>
+</footer>
+
+<script>
+const FORM_GROUPS = [
+  {code:'Milton', label:'Milton'},
+  {code:'Mandela', label:'Mandela'},
+  {code:'Malala', label:'Malala'},
+  {code:'Moore', label:'Moore'},
+  {code:'Blackman', label:'Blackman'},
+  {code:'Butler', label:'Butler'},
+  {code:'Bevan', label:'Bevan'},
+  {code:'Bronte', label:'Bronte'}
+];
+
+function buildStudentPages() {
+  const tabsEl = document.getElementById('formTabs');
+  const panelsEl = document.getElementById('formPanels');
+
+  FORM_GROUPS.forEach(function(grp, gi) {
+    const tab = document.createElement('button');
+    tab.className = 'form-tab' + (gi === 0 ? ' active' : '');
+    tab.textContent = grp.label;
+    tab.onclick = function() { switchFormGroup(grp.code, gi); };
+    tabsEl.appendChild(tab);
+
+    const panel = document.createElement('div');
+    panel.className = 'form-group-panel' + (gi === 0 ? ' active' : '');
+    panel.id = 'panel-' + grp.code;
+
+    const layout = document.createElement('div');
+    layout.className = 'student-layout';
+
+    // --- Photo card ---
+    const cardWrap = document.createElement('div');
+    cardWrap.className = 'student-card-single';
+
+    const photoArea = document.createElement('div');
+    photoArea.className = 'student-photo-area';
+
+    const placeholder = document.createElement('div');
+    placeholder.className = 'photo-placeholder';
+    placeholder.innerHTML = '<svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0"/></svg><span>Add photo</span>';
+
+    const overlay = document.createElement('div');
+    overlay.className = 'photo-overlay';
+    overlay.innerHTML = '<span>Change photo</span>';
+
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = 'image/*';
+    fileInput.className = 'photo-upload-input';
+    fileInput.onchange = function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        let img = photoArea.querySelector('img');
+        if (!img) {
+          img = document.createElement('img');
+          img.alt = 'Student photo';
+          photoArea.insertBefore(img, photoArea.firstChild);
+        }
+        img.src = ev.target.result;
+        placeholder.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    };
+    photoArea.onclick = function() { fileInput.click(); };
+    photoArea.appendChild(placeholder);
+    photoArea.appendChild(overlay);
+    photoArea.appendChild(fileInput);
+    cardWrap.appendChild(photoArea);
+    layout.appendChild(cardWrap);
+
+    // --- Info panel ---
+    const info = document.createElement('div');
+    info.className = 'student-info-panel';
+
+    const nameWrap = document.createElement('div');
+    const nameLabel = document.createElement('div');
+    nameLabel.className = 'field-label';
+    nameLabel.textContent = 'Your name';
+    const nameInput = document.createElement('input');
+    nameInput.className = 'field-input';
+    nameInput.type = 'text';
+    nameInput.placeholder = 'Full name...';
+    nameWrap.appendChild(nameLabel);
+    nameWrap.appendChild(nameInput);
+
+    const fgWrap = document.createElement('div');
+    const fgLabel = document.createElement('div');
+    fgLabel.className = 'field-label';
+    fgLabel.textContent = 'Form group';
+    const fgVal = document.createElement('div');
+    fgVal.className = 'field-static';
+    fgVal.textContent = grp.label + ' · Year 11 · 2021 to 2026';
+    fgWrap.appendChild(fgLabel);
+    fgWrap.appendChild(fgVal);
+
+    const quoteWrap = document.createElement('div');
+    const quoteLabel = document.createElement('div');
+    quoteLabel.className = 'field-label';
+    quoteLabel.textContent = 'Your quote';
+    const quoteInput = document.createElement('textarea');
+    quoteInput.className = 'field-textarea';
+    quoteInput.rows = 3;
+    quoteInput.placeholder = 'Something to remember you by...';
+    quoteWrap.appendChild(quoteLabel);
+    quoteWrap.appendChild(quoteInput);
+
+    const hint = document.createElement('div');
+    hint.className = 'fg-hint';
+    hint.innerHTML = 'This is your card in the <strong>' + grp.label + '</strong> form group. Upload a photo, enter your name and write a quote to be remembered by.';
+
+    info.appendChild(nameWrap);
+    info.appendChild(fgWrap);
+    info.appendChild(quoteWrap);
+    info.appendChild(hint);
+    layout.appendChild(info);
+    panel.appendChild(layout);
+    panelsEl.appendChild(panel);
+  });
+}
+
+function switchFormGroup(code, idx) {
+  document.querySelectorAll('.form-tab').forEach(function(t, i) {
+    t.classList.toggle('active', i === idx);
+  });
+  document.querySelectorAll('.form-group-panel').forEach(function(p) {
+    p.classList.remove('active');
+  });
+  document.getElementById('panel-' + code).classList.add('active');
+}
+
+function buildGallery(count) {
+  for (var i = 0; i < count; i++) addGallerySlot();
+}
+
+function addGallerySlot() {
+  const grid = document.getElementById('galleryGrid');
+  const slot = document.createElement('div');
+  slot.className = 'gallery-slot';
+
+  const label = document.createElement('div');
+  label.className = 'gallery-slot-label';
+  label.innerHTML = '<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M4.5 6.375h.008v.008H4.5V6.375z"/></svg>Upload photo';
+
+  const captionInput = document.createElement('input');
+  captionInput.className = 'gallery-caption-input';
+  captionInput.type = 'text';
+  captionInput.placeholder = 'Add a caption...';
+
+  const fileInput = document.createElement('input');
+  fileInput.type = 'file';
+  fileInput.accept = 'image/*';
+  fileInput.className = 'gallery-upload-input';
+  fileInput.onchange = function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      let img = slot.querySelector('img');
+      if (!img) {
+        img = document.createElement('img');
+        img.alt = 'Gallery photo';
+        slot.insertBefore(img, slot.firstChild);
+      }
+      img.src = ev.target.result;
+      label.style.display = 'none';
+      captionInput.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  };
+  slot.onclick = function(e) {
+    if (e.target === captionInput) return;
+    fileInput.click();
+  };
+
+  slot.appendChild(label);
+  slot.appendChild(captionInput);
+  slot.appendChild(fileInput);
+  grid.appendChild(slot);
+}
+
+function loadVideo() {
+  const url = document.getElementById('videoUrl').value.trim();
+  if (!url) return;
+  var embedUrl = '';
+  var ytMatch = url.match(/(?:youtu\.be\/|v=|\/embed\/)([A-Za-z0-9_-]{11})/);
+  var vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
+  if (ytMatch) embedUrl = 'https://www.youtube.com/embed/' + ytMatch[1] + '?rel=0';
+  else if (vimeoMatch) embedUrl = 'https://player.vimeo.com/video/' + vimeoMatch[1];
+  if (!embedUrl) { alert('Please enter a valid YouTube or Vimeo URL.'); return; }
+  const area = document.getElementById('videoArea');
+  document.getElementById('videoPlaceholder').style.display = 'none';
+  var iframe = area.querySelector('iframe');
+  if (!iframe) {
+    iframe = document.createElement('iframe');
+    iframe.allow = 'autoplay; fullscreen';
+    area.appendChild(iframe);
+  }
+  iframe.src = embedUrl;
+}
+
+function addMemory() {
+  const grid = document.getElementById('memoryGrid');
+  const card = document.createElement('div');
+  card.className = 'memory-card';
+  card.innerHTML = '<textarea class="memory-text" rows="3" placeholder="Write your favourite memory here..."></textarea><input class="memory-author" type="text" placeholder="Your name, form group">';
+  grid.appendChild(card);
+  card.querySelector('textarea').focus();
+}
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(function(a) { a.classList.remove('active'); });
+  var navEl = document.getElementById('nav-' + name);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+buildStudentPages();
+buildGallery(12);
+</script>
+</body>
+</html>
